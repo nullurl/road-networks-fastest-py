@@ -71,15 +71,17 @@ def solve(data):
 def main():
     # Graders mount one case at /input/<id>.in and read /output/<id>.out;
     # locally the same format arrives on stdin and answers go to stdout.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
-        names = [name for name in os.listdir("/input") if name.endswith(".in")]
+        names = [name for name in os.listdir(in_dir) if name.endswith(".in")]
     except OSError:
         names = []
     if names:
         name = sorted(names)[0]
-        with open(os.path.join("/input", name), "rb") as fh:
+        with open(os.path.join(in_dir, name), "rb") as fh:
             data = fh.read()
-        out_path = os.path.join("/output", name[:-3] + ".out")
+        out_path = os.path.join(out_dir, name[:-3] + ".out")
         with open(out_path, "w") as fh:
             fh.write(solve(data))
     else:
